@@ -1,0 +1,89 @@
+{
+  "sourceMapping": [
+    {
+      "clip": {
+        "startTick": 90000,
+        "durationTicks": 180000,
+        "sourceInTick": 45000,
+        "speedPpm": 1000000
+      },
+      "timelineTick": 135000,
+      "expected": 90000
+    },
+    {
+      "clip": {
+        "startTick": 90000,
+        "durationTicks": 180000,
+        "sourceInTick": 45000,
+        "speedPpm": 2000000
+      },
+      "timelineTick": 135000,
+      "expected": 135000
+    },
+    {
+      "clip": {
+        "startTick": 90000,
+        "durationTicks": 180000,
+        "sourceInTick": 45000,
+        "speedPpm": 1000000
+      },
+      "timelineTick": 270000,
+      "expected": null
+    }
+  ],
+  "sceneScores": [
+    {
+      "a": [
+        100,
+        0
+      ],
+      "b": [
+        0,
+        100
+      ],
+      "expected": 1000
+    },
+    {
+      "a": [
+        50,
+        50
+      ],
+      "b": [
+        100,
+        0
+      ],
+      "expected": 500
+    },
+    {
+      "a": [
+        25,
+        75
+      ],
+      "b": [
+        25,
+        75
+      ],
+      "expected": 0
+    }
+  ],
+  "interpolation": [
+    {
+      "a": -1000,
+      "b": 1000,
+      "t": 0,
+      "expected": -1000
+    },
+    {
+      "a": -1000,
+      "b": 1000,
+      "t": 500,
+      "expected": 0
+    },
+    {
+      "a": -1000,
+      "b": 1000,
+      "t": 1000,
+      "expected": 1000
+    }
+  ]
+}

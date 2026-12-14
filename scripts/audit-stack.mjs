@@ -1,0 +1,1 @@
+import fs from 'node:fs';const p=JSON.parse(fs.readFileSync('package.json'));if(p.dependencies.vue!=='^3.5.13')throw Error('Vue 3.5 requirement missing');console.log('Stack audit passed: Vue 3.5 / JavaScript runtime.');

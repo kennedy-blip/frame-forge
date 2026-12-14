@@ -1,0 +1,44 @@
+name: Build and bundle APK
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - name: Zero-TypeScript guard
+        run: node scripts/verify-no-ts.js
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-go@v5
+        with: {go-version: '1.22'}
+      - run: npm ci
+      - run: npm run test:js
+      - run: npm run test:rust
+      - run: npm run test:go
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Assemble release APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleRelease
+      - name: Create artifact manifest
+        run: |
+          mkdir -p artifacts
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk artifacts/
+          FILE=artifacts/app-release-unsigned.apk
+          SIZE=$(wc -c < "$FILE")
+          SHA=$(sha256sum "$FILE" | cut -d' ' -f1)
+          printf '{"filename":"app-release-unsigned.apk","bytes":%s,"sha256":"%s","signature":"unsigned","version":"1.0.0-build.68"}\n' "$SIZE" "$SHA" > artifacts/manifest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frame-forge-unsigned-apk
+          path: artifacts/

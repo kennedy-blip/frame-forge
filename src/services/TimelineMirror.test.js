@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mapSourceTick,interpolateMilli,sceneCutScorePermille,splitClipAtTick} from './TimelineMirror.js';
+test('source mapping golden vectors',()=>{assert.equal(mapSourceTick({startTick:90000,durationTicks:180000,sourceInTick:45000,speedPpm:1000000},135000),90000);assert.equal(mapSourceTick({startTick:90000,durationTicks:180000,sourceInTick:45000,speedPpm:2000000},135000),135000);});
+test('scene score vectors',()=>{assert.equal(sceneCutScorePermille([100,0],[0,100]),1000);assert.equal(sceneCutScorePermille([50,50],[100,0]),500);assert.equal(sceneCutScorePermille([25,75],[25,75]),0);});
+test('integer interpolation',()=>{assert.equal(interpolateMilli(-1000,1000,500),0);});
+test('split preserves timeline partition',()=>{const [a,b]=splitClipAtTick({id:'x',startTick:0,durationTicks:90000,sourceInTick:0,sourceDurationTicks:90000,speedPpm:1000000,keyframes:[]},30000);assert.equal(a.durationTicks,30000);assert.equal(b.startTick,30000);});
